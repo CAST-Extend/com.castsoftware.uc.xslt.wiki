@@ -38,7 +38,7 @@ Once registered, this extension is integrated to the normal process of a Univers
 * Edit Dashboard Service
 * Import Assessment Model
 
-If installed on a fresh triplet, a unique **Import Assessment Model** is sufficient (AIP 8.2.x).
+If installed on a fresh triplet, a unique **Import Assessment Model** is sufficient (AIP 8.2.x).        
 For AIP 8.3.x, this is no more required.
 
 # Operation instructions
