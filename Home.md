@@ -79,14 +79,15 @@ Following Warning is harmless (and expected): you should ignore them
 > Warning	MODULMSG ; Job execution	An unnamed object of type 'XXXXX' has been detected         
 
 * Check Analysis Unit content
-  * Check at least that the Number of .xsl files is equal with the DMT package content
-  * Check that you have a decent number of XXXXXXXXX
-  * WhenBlock, ThenBlock cannot be zero
+  * Check at least that the number of XSLT Stylesheet is equal with the DMT package content (number of .xsl files)
+  * Check that you have a decent number of XSLT Templates (greater than XSLT Stylesheet)
 In case of mismatch, there is likely a parsing error.
 - Check that the source code in Deploy folder **has been preprocessed**.
 - Use **UA Assistant** tool, Preview feature to test interactively a few source files (preprocessed ones).
-- Adapt the LanguagePattern.xml regexp if needed.
+- Adapt the LanguagePattern.xml's regexp if needed.
     
+Sample AU content:
+
 
 
 # What results can you expect?
@@ -144,11 +145,12 @@ They are contributing to X different Technical Criteria as follow:
 
 # Known issues
 
-- none reported 
+- Preprocessor do modify the XML files, this could be a problem for other component of JEE analysis.
+- Preprocessor not automated (no prepro\launch.bat) : need a manual preprocessing 
 
 
 # Limitations and potential enhancements
 
-- Move to an SDK-based extension (get rid of LanguagePattern and CASTMetrics (MA v2))
+- Move to an SDK-based extension (get rid of preprocessor, LanguagePattern and CASTMetrics (MA v2))
 - Add links from Java to XML, Java to XSLT.
 - Add CWE rules related to XSLT injection.
