@@ -87,7 +87,7 @@ In case of mismatch, there is likely a parsing error.
 - Adapt the LanguagePattern.xml's regexp if needed.
     
 Sample AU content:
-
+![XSLT_AU_content](https://github.com/CAST-Extend/com.castsoftware.uc.xslt/blob/master/XSLT_AU_content.png)
 
 
 # What results can you expect?
@@ -106,6 +106,8 @@ Custom objects will be created in Analysis Service as follow:
 | ----------------|:-------------|:------------- |:-----------------------------------------------------------------|
 | accessLink      | XML file     |  XSL file     |  Handled by UA MM                                                |
 | calllink        | XSL Template |  XSL Template |  Handled by UA MM                                                |
+
+## Sample graphical view in Enlighten
 
 
 New quality rules will be visible in CAST Dashboards.
