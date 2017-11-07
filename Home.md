@@ -13,10 +13,9 @@ This extension is compatible with following versions of XSLT:
 | ---------------|:---------:|:--------|
 | v 1.0          |   ![Supported](https://github.com/CAST-Extend/com.castsoftware.uc.peoplesoft.security/blob/master/check.png)  |   |
 | v 2.0          |   ![Supported](https://github.com/CAST-Extend/com.castsoftware.uc.peoplesoft.security/blob/master/check.png)  |   |
-| v 3.0          |   ![Not Supported](https://github.com/CAST-Extend/com.castsoftware.uc.peoplesoft.security/blob/master/error.png)  |   |
+| v 3.0          |   ![Not Supported](https://github.com/CAST-Extend/com.castsoftware.uc.peoplesoft.security/blob/master/error.png)  | Not tested : XSLT 3.0: became a W3C Recommendation on 8 June 2017  |
 
-| v 3.0          |   ![Not Supported](https://github.com/CAST
-Extend/com.castsoftware.uc.peoplesoft.security/blob/master/error.png)  |   |
+
 
 
 # CAST AIP compatibility
