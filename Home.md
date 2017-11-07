@@ -1,19 +1,24 @@
 # Introduction
-This extension adds support, especially quality checks, for **XSLT**. 
+This extension adds support, especially quality checks, for **XSLT** (Extensible Stylesheet Language Transformations).
 
 # In what situation should you install this extension?
 When your JEE application makes usage of XSLT and .xsl files are delivered along with Java source code.
-This extension will analyze XSL source files.
+This extension will analyze XML and XSL source files.
 
 # XSLT versions compatibility
 
-This extension is compatible with all recent versions of XSLT.
+This extension is compatible with following versions of XSLT:
+| XSLT version   | Supported | Comment |
+| ---------------|:---------:|:-------- |
+| v 1.0          |   ![Supported](https://github.com/CAST-Extend/com.castsoftware.uc.peoplesoft.security/blob/master/check.png)  |   |
+| v 2.0          |   ![Supported](https://github.com/CAST-Extend/com.castsoftware.uc.peoplesoft.security/blob/master/check.png)  |   |
+| v 3.0          |   ![Not Supported](https://github.com/CAST-Extend/com.castsoftware.uc.peoplesoft.security/blob/master/error.png)  |   |
 
 
 # CAST AIP compatibility
 
 This extension is compatible with all AIP versions from 7.3.6 to 8.2.6, and will be also in future versions.
-It relies on Universal Analyzer.
+It relies on Universal Analyzer and Metric Assistant v2 (MAv2).
 
 # Supported DBMS servers
 
@@ -37,35 +42,101 @@ For AIP 8.3.x, this is no more required.
 
 ## Source preparation and analysis configuration instructions
 
-In **DMT**, create a package to deliver source files.
-Package and Deliver.
-No discoverer : in **CMS**, add manually an Analysis Unit, or type Universal Language, select **XSLT** as language.    
+Before each analysis, a **source preparation operation** is required to make the .xsl files ready for UA parsing.     
+* Copy all the files in **input** folder of preprocessor.       
+* Run preprocessor.      
+* Select the **output** folder as part of a DMT package (existing or new package), of type **Files on you file system**.       
+* Add **manually an Analysis Unit**, of type Universal Analyzer, selecting **XSLT**.       
+* Select the root of DMT package files in Deploy folder.       
+
+Please note that XSLT preprocessor is responsible to add 
+1. start and end tags (BEGIN_XSL and END_XSL) in the XSL files (*.xsl).
+2. start and end tags (BEGIN_TEMPLATE and END_TEMPLATE) in the XSL files (*.xsl)
+3. start and end tags (BEGIN_XML and END_XML) in the XML files (*.xml)
+4. Other files are copied unchanged.
+
 
 ## Analysis processing
 
-TODO : See PSFT security extension (Application level log)     
+Analysis will be conducted as follow:       
+* The UA engine will run on the selected source code, and save XSLT objects in the Analysis Service.
+  * This task produces a log file, important to check.       
+* MAv2 (Metric Assistant) will decorated these objects with additional properties.       
+  * This task produces a log file, important to check.       
+* At snapshot time, the framework will computed XSLT quality rules for these object types.       
+  * This task writes records in mytriplet_local.dss_history table, important to check in case of issue.       
 
 ## Checks to be performed upon analysis
+
+As for any analysis, the following checks must be performed in order to ensure correct results:       
+* Check the logs described above:
+  * Error should be fixed.
+  * Warning messages should be explained or fixed        
+Following Warning is harmless (and expected): you should ignore them         
+> Warning	MODULMSG ; Job execution	An unnamed object of type 'XXXXX' has been detected         
+
+* Check Analysis Unit content
+  * Check at least that the Number of .xsl files is equal with the DMT package content
+  * Check that you have a decent number of XXXXXXXXX
+  * WhenBlock, ThenBlock cannot be zero
+In case of mismatch, there is likely a parsing error.
+- Check that the source code in Deploy folder **has been preprocessed**.
+- Use **UA Assistant** tool, Preview feature to test interactively a few source files (preprocessed ones).
+- Adapt the LanguagePattern.xml regexp if needed.
+    
 
 
 # What results can you expect?
 
+Custom objects will be created in Analysis Service as follow:
+
+## List of custom objects
+| ID          | Custom object type    | 
+| ------------|:----------------------|
+| XXXXXXXX    | XML File              |
+| XXXXXXXX    | XSL StyleSheet        |
+| XXXXXXXX    | XSL Template          |
+
+## List of links between custom objects
+| link type       | Caller type  | Callee type   | Comment                                                          | 
+| ----------------|:-------------|:------------- |:-----------------------------------------------------------------|
+| callPerformLink | XML file     |  XSL file     |  Handled by UA MM                                                |
+| calllink        | XSL Template |  XSL Template |  Handled by UA MM                                                |
+
+
 New quality rules will be visible in CAST Dashboards.
+
+
+## List of quality rules
+
+| ID          | Quality Rule name                                                                             | 
+| ------------|:----------------------------------------------------------------------------------------------|
+| XXXXXXXX    | Avoid using the operator // near the root (XSLT)                                              |
+| XXXXXXXX    | Avoid using empty content for instructions like xsl:for-each, xsl:if, xsl:when and xsl:otherwise (XSLT) |
+| XXXXXXXX    | Avoid using xsl:element or xsl:attribute (XSLT)                                               |
+| XXXXXXXX    | Set the indent attribute in the output declaration to off when outputting XML or HTML (XSLT)  |
+| XXXXXXXX    | Don't use node-set extension function if XSLT 2.0 (XSLT)                                      |
+| XXXXXXXX    | Avoid use of very long xpath queries (XSLT)                                                   |
+| XXXXXXXX    | Avoid xsl:for-each, use Template Match (XSLT)                                                 |
+| XXXXXXXX    | Avoid using the operator // in XPath expressions (XSLT)                                       |
+
 They are contributing to X different Technical Criteria as follow:
 
-## List of quality rules - per technical criteria
+## List of quality rules - per technical criteria - TOBE
 
 | 61004       | Architecture - OS and Platform Independence         | 
 | ------------|:----------------------------------------------------|
-| 2979000     | XSLT: blabla                                      |
+| 2979000     | blabla (XSLT)                                       |
 
 
 
 # Known issues
 
-- TOBE completed     
+- none reported 
 
 
 # Limitations and potential enhancements
 
-- TOBE completed
+- Move to an SDK-based extension (get rid of LanguagePattern and CASTMetrics (MA v2))
+- Add links from Java to XML, Java to XSLT.
+- Add CWE rules related to XSLT injection.
