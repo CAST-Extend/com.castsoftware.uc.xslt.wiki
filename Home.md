@@ -9,7 +9,7 @@ This extension will analyze XML and XSL source files.
 
 This extension is compatible with following versions of XSLT:
 | XSLT version   | Supported | Comment |
-| ---------------|:---------:|:-------- |
+| ---------------|:---------:|:--------|
 | v 1.0          |   ![Supported](https://github.com/CAST-Extend/com.castsoftware.uc.peoplesoft.security/blob/master/check.png)  |   |
 | v 2.0          |   ![Supported](https://github.com/CAST-Extend/com.castsoftware.uc.peoplesoft.security/blob/master/check.png)  |   |
 | v 3.0          |   ![Not Supported](https://github.com/CAST-Extend/com.castsoftware.uc.peoplesoft.security/blob/master/error.png)  |   |
