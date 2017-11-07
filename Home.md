@@ -108,7 +108,7 @@ Custom objects will be created in Analysis Service as follow:
 | calllink        | XSL Template |  XSL Template |  Handled by UA MM                                                |
 
 ## Sample graphical view in Enlighten
-
+![Enlighten](https://github.com/CAST-Extend/com.castsoftware.uc.xslt/blob/master/XML_To_XSL_To_Template.JPG)
 
 New quality rules will be visible in CAST Dashboards.
 
