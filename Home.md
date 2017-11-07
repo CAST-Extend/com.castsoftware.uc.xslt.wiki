@@ -96,41 +96,50 @@ Custom objects will be created in Analysis Service as follow:
 ## List of custom objects
 | ID          | Custom object type    | 
 | ------------|:----------------------|
-| XXXXXXXX    | XML File              |
-| XXXXXXXX    | XSL StyleSheet        |
-| XXXXXXXX    | XSL Template          |
+| 12000009    | XML File              |
+| 12000006    | XSL Stylesheet        |
+| 12000007    | XSL Template          |
 
 ## List of links between custom objects
 | link type       | Caller type  | Callee type   | Comment                                                          | 
 | ----------------|:-------------|:------------- |:-----------------------------------------------------------------|
-| callPerformLink | XML file     |  XSL file     |  Handled by UA MM                                                |
+| accessLink      | XML file     |  XSL file     |  Handled by UA MM                                                |
 | calllink        | XSL Template |  XSL Template |  Handled by UA MM                                                |
 
 
 New quality rules will be visible in CAST Dashboards.
 
-
 ## List of quality rules
-
-| ID          | Quality Rule name                                                                             | 
-| ------------|:----------------------------------------------------------------------------------------------|
-| XXXXXXXX    | Avoid using the operator // near the root (XSLT)                                              |
-| XXXXXXXX    | Avoid using empty content for instructions like xsl:for-each, xsl:if, xsl:when and xsl:otherwise (XSLT) |
-| XXXXXXXX    | Avoid using xsl:element or xsl:attribute (XSLT)                                               |
-| XXXXXXXX    | Set the indent attribute in the output declaration to off when outputting XML or HTML (XSLT)  |
-| XXXXXXXX    | Don't use node-set extension function if XSLT 2.0 (XSLT)                                      |
-| XXXXXXXX    | Avoid use of very long xpath queries (XSLT)                                                   |
-| XXXXXXXX    | Avoid xsl:for-each, use Template Match (XSLT)                                                 |
-| XXXXXXXX    | Avoid using the operator // in XPath expressions (XSLT)                                       |
+| ID          | Quality Rule name                                                                                       | 
+| ------------|:--------------------------------------------------------------------------------------------------------|
+| 12700010    | Avoid using the operator // near the root (XSLT)                                                        |
+| 12700014    | Avoid using empty content for instructions like xsl:for-each, xsl:if, xsl:when and xsl:otherwise (XSLT) |
+| 12700006    | Avoid using xsl:element or xsl:attribute (XSLT)                                                         |
+| 12700008    | Set the indent attribute in the output declaration to off when outputting XML or HTML (XSLT)            |
+| 12700016    | Don't use node-set extension function if XSLT 2.0 (XSLT)                                                |
+| 12700004    | Avoid use of very long xpath queries (XSLT)                                                             |
+| 12700002    | Avoid xsl:for-each, use Template Match (XSLT)                                                           |
+| 12700012    | Avoid using the operator // in XPath expressions (XSLT)                                                 |
 
 They are contributing to X different Technical Criteria as follow:
 
-## List of quality rules - per technical criteria - TOBE
+## List of quality rules - per technical criteria
+| 61009       | Complexity - Algorithmic and Control Structure Complexity                                     | 
+| ------------|:----------------------------------------------------------------------------------------------|
+| 12700010    | Avoid using the operator // near the root (XSLT)                                              |
+| 12700012    | Avoid using the operator // in XPath expressions (XSLT)                                       |
+| 12700016    | Don't use node-set extension function if XSLT 2.0 (XSLT)                                      |
 
-| 61004       | Architecture - OS and Platform Independence         | 
-| ------------|:----------------------------------------------------|
-| 2979000     | blabla (XSLT)                                       |
+| 61024       | Programming Practices - Structuredness                                                        | 
+| ------------|:----------------------------------------------------------------------------------------------|
+| 12700002    | Avoid xsl:for-each, use Template Match (XSLT)                                                 |
+| 12700004    | Avoid use of very long xpath queries (XSLT)                                                   |
+| 12700006    | Avoid using xsl:element or xsl:attribute (XSLT)                                               |
+| 12700008    | Set the indent attribute in the output declaration to off when outputting XML or HTML (XSLT)  |
 
+| 61031       | Complexity - Empty Code                                                                                 | 
+| ------------|:--------------------------------------------------------------------------------------------------------|
+| 12700014    | Avoid using empty content for instructions like xsl:for-each, xsl:if, xsl:when and xsl:otherwise (XSLT) |
 
 
 # Known issues
