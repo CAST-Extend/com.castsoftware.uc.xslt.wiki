@@ -147,6 +147,7 @@ They are contributing to X different Technical Criteria as follow:
 
 # Known issues
 
+- Missing icons for all 3 objects types
 - Preprocessor do modify the XML files, this could be a problem for other component of JEE analysis.
 - Preprocessor not automated (no prepro\launch.bat) : need a manual preprocessing 
 
