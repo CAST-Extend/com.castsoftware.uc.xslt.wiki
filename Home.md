@@ -124,7 +124,7 @@ New quality rules will be visible in CAST Dashboards.
 | 12700002    | Avoid xsl:for-each, use Template Match (XSLT)                                                           |
 | 12700012    | Avoid using the operator // in XPath expressions (XSLT)                                                 |
 
-They are contributing to X different Technical Criteria as follow:
+They are contributing to 3 different Technical Criteria as follow:
 
 ## List of quality rules - per technical criteria
 | 61009       | Complexity - Algorithmic and Control Structure Complexity                                     | 
