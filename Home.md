@@ -23,7 +23,7 @@ This extension is compatible with following versions of XSLT:
 
 # CAST AIP compatibility
 
-This extension is compatible with all AIP versions from 7.3.6 to 8.2.6, and will be also in future versions.
+This extension is compatible with all AIP versions from 7.3.6 to 8.3.6, and will be also in future versions.
 It relies on Universal Analyzer and Metric Assistant v2 (MAv2).
 
 # Supported DBMS servers
@@ -151,12 +151,21 @@ They are contributing to 3 different Technical Criteria as follow:
 # Known issues
 
 - Missing icons for all 3 objects types
-- Preprocessor do modify the XML files, this could be a problem for other component of JEE analysis.
-- Preprocessor not automated (no prepro\launch.bat) : need a manual preprocessing 
+
+- Preprocessor not automated (no prepro\launch.bat) : need a manual preprocessing, using BAT script in XSLT_Preprocessor folder.
 
 
 # Limitations and potential enhancements
 
 - Move to an SDK-based extension (get rid of preprocessor, LanguagePattern and CASTMetrics (MA v2))
+- Preprocessor do modify the XML files, this could be a problem for other component of JEE analysis.
 - Add links from Java to XML, Java to XSLT.
 - Add CWE rules related to XSLT injection.
+
+# Versions
+
+## Version 2.1.1 Release Notes
+* Initial package repackaged as extension for publication.    
+
+## Version 2.2.0 Release Notes
+* Added the manuam preprocessor, in XSLT_Preprocessor folder.    
