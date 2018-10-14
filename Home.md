@@ -168,4 +168,5 @@ They are contributing to 3 different Technical Criteria as follow:
 * Initial package repackaged as extension for publication.    
 
 ## Version 2.2.0 Release Notes
-* Added the manuam preprocessor, in XSLT_Preprocessor folder.    
+* IMPORTANT FIX: Added the manual preprocessor, in **XSLT_Preprocessor** folder.    
+** It must be used prior to deliver source code. Only preprocessed source code will be parsed correctly.    
